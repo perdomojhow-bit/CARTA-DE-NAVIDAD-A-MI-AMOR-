@@ -49,7 +49,7 @@
 .book-nav{background:#d8b77c;color:#17263a;padding:12px 16px;border-radius:3px;cursor:pointer}
 .book-nav:disabled{opacity:.35;cursor:default}
 .book-progress{display:flex;align-items:center;gap:10px;color:#e3d3b3;font: .68rem Arial,sans-serif;letter-spacing:.1em}
-.progress-track{width:52px;height:2px;background:#ffffff44;display:block}.progress-track i{height:2px;background:#e0bd7d;display:block;width:33%;transition:width .3s}
+.progress-track{width:52px;height:2px;background:#ffffff44;display:block}.progress-track i{height:2px;background:#e0bd7d;display:block;width:25%;transition:width .3s}
 .back-to-cover{display:block;margin:12px auto 0;background:transparent;color:#d7dfeb;font: .8rem Arial,sans-serif;cursor:pointer;padding:8px}
 @media(max-width:560px){.cover-book{min-height:490px}.open-book{min-height:0}.left-leaf{padding:38px 13px 22px}.right-leaf{padding-left:7px}.letter-paper{min-height:650px;padding:32px 14px 42px}.letter-text{font-size:.79rem;line-height:1.62}.left-leaf h3{font-size:1.1rem}.leaf-note{font-size:.84rem}.leaf-butterfly{font-size:1.7rem}.book-heading{font-size:.58rem}.book-nav{padding:10px 11px;font-size:.78rem}.book-progress{font-size:.58rem;gap:6px}.progress-track{width:30px}}
 @media(max-width:390px){.open-book{grid-template-columns:.82fr 1.18fr}.letter-paper{padding-left:12px;padding-right:10px}.letter-text{font-size:.74rem}.left-leaf{padding-left:9px;padding-right:9px}}
@@ -69,7 +69,7 @@
     <button type="button" id="open-album" class="gold-button">Abrir nuestro álbum <span>→</span></button>
   </section>
   <section id="album-inside" class="inside-scene" hidden>
-    <div class="book-heading"><span>♡ NUESTROS RECUERDOS</span><span id="page-count">CARTA 1 DE 3</span></div>
+    <div class="book-heading"><span>♡ NUESTROS RECUERDOS</span><span id="page-count">CARTA 1 DE 4</span></div>
     <div class="open-book">
       <aside class="left-leaf">
         <div class="leaf-decoration">❦</div>
@@ -94,7 +94,7 @@
     </div>
     <div class="book-controls">
       <button type="button" id="prev-page" class="book-nav" disabled>← Anterior</button>
-      <div class="book-progress"><span class="progress-track"><i id="progress-fill"></i></span><span id="progress-label">01 / 03</span></div>
+      <div class="book-progress"><span class="progress-track"><i id="progress-fill"></i></span><span id="progress-label">01 / 04</span></div>
       <button type="button" id="next-page" class="book-nav">Siguiente →</button>
     </div>
     <button type="button" id="close-album" class="back-to-cover">↶ Volver a la portada</button>
@@ -127,7 +127,12 @@ Me pregunto cómo estarás, si también recordarás nuestras conversaciones, si 
 Y aunque esta vez no pueda abrazarte a medianoche, aunque no pueda desearte una feliz Navidad mirándote a los ojos y aunque tenga que conformarme con recordarte desde lejos, quiero que sepas algo: hubo alguien que imaginó una Navidad entera solamente porque esperaba vivirla a tu lado.
 
 Quizá tú nunca llegues a saber cuánta ilusión me hacía, pero yo siempre recordaré que, entre tantos regalos que puedo pedirle para Navidad, el regalo más bonito de todos serías tú.`,sign:"Feliz Navidad al amor de mi vida.<br>My beautiful girl. 💙💓"},
-{date:"26 DE DICIEMBRE DE 2026",title:"Nadie te amará como yo ♡",copy:`No habrá otra persona más loca, más intensa ni más perdidamente enamorada de vos que yo. Te lo puedo asegurar. Nadie sentirá por vos esta pasión desmedida, esta necesidad de contemplarte incluso en sus pensamientos, ni llevará tu nombre tan profundamente grabado en el alma. Te amo con una intensidad que no conoce límites, con una devoción que me desborda y una sinceridad que no admite comparación. Y viviré con esa certeza, quizá demasiado orgullosa, quizá demasiado atrevida, pero absolutamente mía: nadie te amará tanto como yo. Porque si de locura se trata, por vos estoy dispuesto a llevarme el título hasta el último de mis días.`}
+{date:"26 DE DICIEMBRE DE 2026",title:"Nadie te amará como yo ♡",copy:`No habrá otra persona más loca, más intensa ni más perdidamente enamorada de vos que yo. Te lo puedo asegurar. Nadie sentirá por vos esta pasión desmedida, esta necesidad de contemplarte incluso en sus pensamientos, ni llevará tu nombre tan profundamente grabado en el alma. Te amo con una intensidad que no conoce límites, con una devoción que me desborda y una sinceridad que no admite comparación. Y viviré con esa certeza, quizá demasiado orgullosa, quizá demasiado atrevida, pero absolutamente mía: nadie te amará tanto como yo. Porque si de locura se trata, por vos estoy dispuesto a llevarme el título hasta el último de mis días.`},
+{date:"27 DE DICIEMBRE DE 2026 · 3:24 P. M.",title:"Quiero hacerte inmensamente feliz ♡",copy:`Quiero hacerte inmensamente feliz, cuidarte como mereces y amarte de esa manera tan bonita con la que siempre has soñado. Porque si de mí dependiera, te regalaría el mundo entero, haría de tus días un lugar más bonito y buscaría mil maneras de recordarte lo maravillosa que eres.
+
+Con solo pensarte, mi corazón se estremece, las emociones me invaden y mi alma echa a volar. Es increíble cómo una persona puede despertar tantas cosas bonitas en alguien. Me basta con pensarte para sonreír, porque contigo he encontrado algo que no quiero dejar de cuidar: esa felicidad que nace de amarte, las ganas de crecer, de disfrutar la vida y de compartir contigo hasta las cosas más sencillas.
+
+Y si hay algo que tengo claro es que quiero verte feliz, verte cumplir tus sueños, acompañarte en cada paso y hacerte sentir que tienes a alguien que te ama con todo el corazón. Porque no solamente quiero amarte, quiero que también seas inmensamente feliz siendo amada por mí. Te amo, mi preciosa. ❤️`}
 ];
 let activeLetter=0,flipping=false;
 const paper=document.getElementById('letter-paper'),sheet=document.getElementById('turning-sheet');

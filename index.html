@@ -46,6 +46,8 @@
 @keyframes realFlip{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
 @keyframes realFlipBack{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
 .book-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 8px}
+/* Paso de página con gesto táctil */
+.open-book{touch-action:pan-y; -webkit-user-select:none;user-select:none;cursor:grab}.open-book.is-swiping{cursor:grabbing}.book-controls{justify-content:center}.book-controls .book-nav{display:none!important}.swipe-hint{margin:8px 0 0;text-align:center;color:#d9c8f4;font: .72rem Arial,sans-serif;letter-spacing:.08em;opacity:.82}
 .book-nav{background:#d8b77c;color:#17263a;padding:12px 16px;border-radius:3px;cursor:pointer}
 .book-nav:disabled{opacity:.35;cursor:default}
 .book-progress{display:flex;align-items:center;gap:10px;color:#e3d3b3;font: .68rem Arial,sans-serif;letter-spacing:.1em}
@@ -97,6 +99,7 @@
       <div class="book-progress"><span class="progress-track"><i id="progress-fill"></i></span><span id="progress-label">01 / 05</span></div>
       <button type="button" id="next-page" class="book-nav">Siguiente →</button>
     </div>
+    <p class="swipe-hint">DESLIZA LA HOJA ← PARA AVANZAR · → PARA VOLVER</p>
     <button type="button" id="close-album" class="back-to-cover">↶ Volver a la portada</button>
   </section>
 </article><p class="small">Hecha con cariño, especialmente para ti.</p></section></main><script>
@@ -148,7 +151,7 @@ function renderLetter(i){const l=letters[i];document.getElementById('letter-date
 function turn(direction){if(flipping)return;const next=activeLetter+direction;if(next<0||next>=letters.length)return;flipping=true;sheet.className='turning-sheet '+(direction>0?'flip-next':'flip-prev');setTimeout(()=>{activeLetter=next;renderLetter(activeLetter);sheet.className='turning-sheet';flipping=false},700)}
 document.getElementById('unlock').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('code').value.trim()==='2020'){document.getElementById('gate').style.display='none';document.getElementById('letter').style.display='block';document.getElementById('album-cover').hidden=false;document.getElementById('album-inside').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}else{document.getElementById('error').textContent='Ese no es el código. Inténtalo otra vez ♡';document.getElementById('code').value='';document.getElementById('code').focus()}});
 document.getElementById('open-album').addEventListener('click',()=>{document.getElementById('album-cover').hidden=true;document.getElementById('album-inside').hidden=false;activeLetter=0;renderLetter(0)});
-document.getElementById('prev-page').addEventListener('click',()=>turn(-1));document.getElementById('next-page').addEventListener('click',()=>turn(1));
+document.getElementById('prev-page').addEventListener('click',()=>turn(-1));document.getElementById('next-page').addEventListener('click',()=>turn(1));const book=document.querySelector('.open-book');let swipeStart=null;book.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId};book.classList.add('is-swiping')});book.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;book.classList.remove('is-swiping');if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){turn(dx<0?1:-1)}});book.addEventListener('pointercancel',()=>{swipeStart=null;book.classList.remove('is-swiping')});
 document.getElementById('close-album').addEventListener('click',()=>{document.getElementById('album-inside').hidden=true;document.getElementById('album-cover').hidden=false});
 renderLetter(0);
 </script></body></html>

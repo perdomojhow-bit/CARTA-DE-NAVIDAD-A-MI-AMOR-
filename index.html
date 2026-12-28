@@ -67,6 +67,42 @@
 @keyframes leafForward{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.78)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
 @keyframes leafBackward{0%{transform:rotateY(-180deg)}100%{transform:rotateY(0)}}
 @media(max-width:560px){.sheet-face .letter-paper{min-height:650px}}
+
+/* Maquetación de libro abierto: dos páginas iguales, compactas y con texto repartido */
+.open-book{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;width:min(100%,900px);min-height:0;perspective:1800px;align-items:stretch}
+.book-page{position:relative;min-width:0;height:clamp(430px,62vw,540px);overflow:hidden;color:#473b3c;box-shadow:inset 0 0 22px #8e765322;background:linear-gradient(90deg,#e1d3bd,#fff9ed 9%,#f8f0e2)}
+.left-leaf{border-radius:8px 0 0 8px;padding:24px 22px 34px;background:linear-gradient(90deg,#d9cbb4,#f3ead9 12%,#f8f0e2)}
+.right-leaf{border-radius:0 8px 8px 0;padding:24px 22px 34px;background:linear-gradient(90deg,#e1d3bd,#fff9ed 9%,#f8f0e2)}
+.left-leaf:after{content:"";position:absolute;right:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,transparent,#79684b1c)}
+.right-leaf:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#8c775733,transparent)}
+.page-inner{position:relative;height:100%;overflow:hidden;padding:0 4px 24px}
+.page-date{font: .58rem Arial,sans-serif;letter-spacing:.1em;margin:3px 0 13px;color:#997a7c;text-align:center}
+.spread-title{font:normal clamp(1.05rem,2.4vw,1.42rem) Georgia,serif;color:#825e71;text-align:center;line-height:1.25;margin:0 0 16px}
+.page-continuation{text-align:center;color:#997a7c;font: .55rem Arial,sans-serif;letter-spacing:.13em;margin:4px 0 18px}
+.page-copy{font:clamp(.76rem,1.25vw,.88rem)/1.52 Georgia,serif;white-space:pre-line;text-align:left;color:#463d43}
+.author-sign{font:italic .72rem/1.5 Georgia,serif;text-align:right;color:#92727f;margin-top:12px}
+.paper-number{position:absolute;bottom:2px;right:8px;color:#b29c88;font:.58rem Arial,sans-serif}
+.spread-photo{display:block;width:min(100%,190px);max-height:125px;object-fit:contain;margin:10px auto 4px;border:5px solid #fffaf0;box-shadow:0 5px 18px #463d4330;transform:rotate(-1deg)}
+.turning-sheet{display:none;position:absolute;z-index:8;inset:0;display:none;grid-template-columns:1fr 1fr;transform-style:preserve-3d;transform-origin:center center;backface-visibility:hidden;pointer-events:none}
+.turning-sheet.flip-next,.turning-sheet.flip-prev{display:grid;animation:spreadFlip .82s cubic-bezier(.55,.08,.2,1) forwards}
+.sheet-face{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;backface-visibility:hidden;transform-style:preserve-3d}
+.sheet-page{position:relative;min-width:0;height:100%;overflow:hidden;padding:24px 22px 34px;background:linear-gradient(90deg,#e1d3bd,#fff9ed 9%,#f8f0e2);box-shadow:inset 0 0 22px #8e765322}
+.sheet-page:first-child{border-radius:8px 0 0 8px}.sheet-page:last-child{border-radius:0 8px 8px 0}
+.sheet-back{transform:rotateY(180deg)}
+@keyframes spreadFlip{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@media(max-width:560px){
+ .book-page{height:clamp(410px,116vw,500px)}
+ .left-leaf,.right-leaf{padding:18px 12px 28px}
+ .page-inner{padding-left:0;padding-right:0}
+ .page-date{font-size:.48rem;letter-spacing:.06em}
+ .spread-title{font-size:1rem;margin-bottom:12px}
+ .page-copy{font-size:.68rem;line-height:1.43}
+ .author-sign{font-size:.62rem}
+ .spread-photo{max-height:90px;width:min(100%,130px);border-width:4px}
+ .sheet-page{padding:18px 12px 28px}
+ .sheet-page .page-copy{font-size:.68rem;line-height:1.43}
+}
+@media(max-width:390px){.book-page{height:430px}.left-leaf,.right-leaf{padding-left:9px;padding-right:9px}.page-copy{font-size:.63rem;line-height:1.38}.sheet-page{padding-left:9px;padding-right:9px}}
 </style><body><div class="butterflies" aria-hidden="true"><span class="butterfly">🦋</span><span class="butterfly">🦋</span><span class="butterfly">🦋</span></div><div class="snow"></div><main><section class="panel"><div id="gate"><h1>Una sorpresa para ti ♡</h1><p class="sub">Hay palabras que he guardado con cariño.<br>Introduce el código secreto para descubrirlas.</p><form id="unlock"><input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="Código secreto" aria-label="Código secreto" autocomplete="off"><button type="submit">Abrir mi carta</button></form><p id="error" role="status"></p></div><article id="letter" class="album" aria-label="Álbum de cartas">
   <section id="album-cover" class="cover-scene">
     <div class="cover-book">
@@ -85,26 +121,13 @@
   <section id="album-inside" class="inside-scene" hidden>
     <div class="book-heading"><span>♡ NUESTROS RECUERDOS</span><span id="page-count">CARTA 1 DE 5</span></div>
     <div class="open-book">
-      <aside class="left-leaf">
-        <div class="leaf-decoration">❦</div>
-        <p class="leaf-small">ESTAS PALABRAS</p>
-        <h3>Guardadas<br>para siempre</h3>
-        <div class="leaf-rule"></div>
-        <p class="leaf-note">Cada página guarda un pedacito de lo que siento.</p>
-        <div class="leaf-butterfly">🦋</div>
-        <p class="leaf-sign">JHOW CRUZ</p>
-      </aside>
-      <div class="right-leaf">
-        <div class="paper-edge"></div>
-        <div id="letter-paper" class="letter-paper">
-          <div id="letter-date" class="page-date"></div>
-          <h2 id="letter-title"></h2>
-          <div id="letter-copy" class="letter-text"></div><img id="letter-photo" alt="Un recuerdo especial" hidden style="display:none;width:min(100%,290px);max-width:100%;height:auto;max-height:310px;object-fit:contain;margin:22px auto 8px;border:7px solid #fffaf0;box-shadow:0 5px 18px #463d4330;transform:rotate(-1.5deg)">
-          <div id="letter-sign" class="author-sign">Con cariño,<br>JHOW CRUZ</div>
-          <div class="paper-number" id="paper-number">01</div>
-        </div>
-        <div id="turning-sheet" class="turning-sheet" aria-hidden="true"></div>
+      <div class="book-page left-leaf" id="left-page">
+        <div class="page-inner" id="left-page-inner"></div>
       </div>
+      <div class="book-page right-leaf" id="right-page">
+        <div class="page-inner" id="right-page-inner"></div>
+      </div>
+      <div id="turning-sheet" class="turning-sheet" aria-hidden="true"></div>
     </div>
     <div class="book-controls">
       <button type="button" id="prev-page" class="book-nav" disabled>← Anterior</button>
@@ -159,9 +182,54 @@ No pelees contigo misma. Yo soy completamente tuya, de pies a cabeza, de alma a 
 ];
 let activeLetter=0,flipping=false;
 const paper=document.getElementById('letter-paper'),sheet=document.getElementById('turning-sheet');
-function renderLetter(i){const l=letters[i];document.getElementById('letter-date').textContent=l.date;document.getElementById('letter-title').textContent=l.title;document.getElementById('letter-copy').textContent=l.copy;const photo=document.getElementById('letter-photo');if(l.photo){photo.hidden=false;photo.style.display='block';photo.style.visibility='visible';photo.style.opacity='1';photo.setAttribute('src',l.photo);photo.classList.add('visible')}else{photo.classList.remove('visible');photo.hidden=true;photo.style.display='none';photo.removeAttribute('src')}document.getElementById('letter-sign').innerHTML=(l.sign||"Con cariño,<br>JHOW CRUZ");document.getElementById('paper-number').textContent=String(i+1).padStart(2,'0');document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length;document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(letters.length).padStart(2,'0');document.getElementById('progress-fill').style.width=((i+1)/letters.length*100)+'%';document.getElementById('prev-page').disabled=i===0;document.getElementById('next-page').disabled=i===letters.length-1}
-function makeSheetFace(index,faceClass){const l=letters[index];const face=document.createElement('div');face.className='sheet-face '+faceClass;const content=document.createElement('div');content.className='letter-paper';const date=document.createElement('div');date.className='page-date';date.textContent=l.date;const title=document.createElement('h2');title.textContent=l.title;const copy=document.createElement('div');copy.className='letter-text';copy.textContent=l.copy;content.append(date,title,copy);if(l.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=l.photo;img.style.cssText='display:block;width:min(100%,290px);max-width:100%;height:auto;max-height:310px;object-fit:contain;margin:22px auto 8px;border:7px solid #fffaf0;box-shadow:0 5px 18px #463d4330;transform:rotate(-1.5deg)';content.append(img)}const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=l.sign||'Con cariño,<br>JHOW CRUZ';content.append(sign);const num=document.createElement('div');num.className='paper-number';num.textContent=String(index+1).padStart(2,'0');content.append(num);face.append(content);return face}
-function turn(direction){if(flipping)return;const next=activeLetter+direction;if(next<0||next>=letters.length)return;flipping=true;sheet.className='turning-sheet';sheet.innerHTML='';sheet.append(makeSheetFace(activeLetter,'sheet-front'),makeSheetFace(next,'sheet-back'));renderLetter(next);sheet.classList.add(direction>0?'flip-next':'flip-prev');setTimeout(()=>{activeLetter=next;sheet.className='turning-sheet';sheet.innerHTML='';flipping=false},840)}
+function splitLetterCopy(copy){
+ const paras=copy.trim().split(/\n\s*\n/).filter(Boolean);
+ const total=paras.reduce((n,p)=>n+p.length,0);
+ let left=[],right=[],sum=0;
+ for(let i=0;i<paras.length;i++){
+   const p=paras[i];
+   if(sum<total/2 || left.length===0){left.push(p);sum+=p.length}
+   else right.push(p);
+ }
+ if(!right.length&&left.length>1)right.push(left.pop());
+ return [left.join('\n\n'),right.join('\n\n')];
+}
+function fillPage(el,letter,index,side,copy){
+ el.innerHTML='';
+ const head=document.createElement('div');head.className='page-date';head.textContent=letter.date;el.append(head);
+ if(side==='left'){
+   const title=document.createElement('h2');title.className='spread-title';title.textContent=letter.title;el.append(title);
+ }else{
+   const continuation=document.createElement('div');continuation.className='page-continuation';continuation.textContent='UNA HISTORIA QUE SIGUE';el.append(continuation);
+ }
+ const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';el.append(body);
+ if(side==='right'){
+   if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
+   const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign);
+ }
+ const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*2+(side==='left'?1:2)).padStart(2,'0');el.append(num);
+}
+function renderLetter(i){
+ const l=letters[i],parts=splitLetterCopy(l.copy);
+ fillPage(document.getElementById('left-page-inner'),l,i,'left',parts[0]);
+ fillPage(document.getElementById('right-page-inner'),l,i,'right',parts[1]);
+ document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length;
+ document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(letters.length).padStart(2,'0');
+ document.getElementById('progress-fill').style.width=((i+1)/letters.length*100)+'%';
+ document.getElementById('prev-page').disabled=i===0;document.getElementById('next-page').disabled=i===letters.length-1;
+}
+function makeSheetFace(index,faceClass){
+ const l=letters[index],parts=splitLetterCopy(l.copy),face=document.createElement('div');face.className='sheet-face '+faceClass;
+ const left=document.createElement('div');left.className='sheet-page';const right=document.createElement('div');right.className='sheet-page';
+ fillPage(left,l,index,'left',parts[0]);fillPage(right,l,index,'right',parts[1]);face.append(left,right);return face;
+}
+function turn(direction){
+ if(flipping)return;const next=activeLetter+direction;if(next<0||next>=letters.length)return;
+ flipping=true;sheet.className='turning-sheet';sheet.innerHTML='';
+ sheet.append(makeSheetFace(activeLetter,'sheet-front'),makeSheetFace(next,'sheet-back'));
+ renderLetter(next);sheet.classList.add(direction>0?'flip-next':'flip-prev');
+ setTimeout(()=>{activeLetter=next;sheet.className='turning-sheet';sheet.innerHTML='';flipping=false},860);
+}
 document.getElementById('unlock').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('code').value.trim()==='2020'){document.getElementById('gate').style.display='none';document.getElementById('letter').style.display='block';document.getElementById('album-cover').hidden=false;document.getElementById('album-inside').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}else{document.getElementById('error').textContent='Ese no es el código. Inténtalo otra vez ♡';document.getElementById('code').value='';document.getElementById('code').focus()}});
 document.getElementById('open-album').addEventListener('click',()=>{document.getElementById('album-cover').hidden=true;document.getElementById('album-inside').hidden=false;activeLetter=0;renderLetter(0)});
 document.getElementById('prev-page').addEventListener('click',()=>turn(-1));document.getElementById('next-page').addEventListener('click',()=>turn(1));const book=document.querySelector('.open-book');let swipeStart=null;book.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId};book.classList.add('is-swiping')});book.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;book.classList.remove('is-swiping');if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){turn(dx<0?1:-1)}});book.addEventListener('pointercancel',()=>{swipeStart=null;book.classList.remove('is-swiping')});

@@ -103,6 +103,7 @@
  .sheet-page .page-copy{font-size:.68rem;line-height:1.43}
 }
 @media(max-width:390px){.book-page{height:430px}.left-leaf,.right-leaf{padding-left:9px;padding-right:9px}.page-copy{font-size:.63rem;line-height:1.38}.sheet-page{padding-left:9px;padding-right:9px}}
+.letter-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-top:8px;color:#a18a80;font: .52rem/1.35 Arial,sans-serif;letter-spacing:.09em;text-align:right}.letter-meta span+span{font-size:.5rem;letter-spacing:.12em}
 </style><body><div class="butterflies" aria-hidden="true"><span class="butterfly">🦋</span><span class="butterfly">🦋</span><span class="butterfly">🦋</span></div><div class="snow"></div><main><section class="panel"><div id="gate"><h1>Una sorpresa para ti ♡</h1><p class="sub">Hay palabras que he guardado con cariño.<br>Introduce el código secreto para descubrirlas.</p><form id="unlock"><input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="Código secreto" aria-label="Código secreto" autocomplete="off"><button type="submit">Abrir mi carta</button></form><p id="error" role="status"></p></div><article id="letter" class="album" aria-label="Álbum de cartas">
   <section id="album-cover" class="cover-scene">
     <div class="cover-book">
@@ -203,7 +204,6 @@ function splitLetterCopy(copy){
 }
 function fillPage(el,letter,index,side,copy){
  el.innerHTML='';
- const head=document.createElement('div');head.className='page-date';head.textContent=letter.date;el.append(head);
  if(side==='left'){
    const title=document.createElement('h2');title.className='spread-title';title.textContent=letter.title;el.append(title);
  }else{
@@ -213,6 +213,11 @@ function fillPage(el,letter,index,side,copy){
  if(side==='right'){
    if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
    const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign);
+   const meta=document.createElement('div');meta.className='letter-meta';
+   const dateParts=letter.date.split(' · ');
+   const date=document.createElement('span');date.textContent=dateParts[0];meta.append(date);
+   if(dateParts[1]){const time=document.createElement('span');time.textContent=dateParts[1];meta.append(time)}
+   el.append(meta);
  }
  const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*2+(side==='left'?1:2)).padStart(2,'0');el.append(num);
 }

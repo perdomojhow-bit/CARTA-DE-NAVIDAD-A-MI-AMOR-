@@ -183,14 +183,21 @@ No pelees contigo misma. Yo soy completamente tuya, de pies a cabeza, de alma a 
 let activeLetter=0,flipping=false;
 const paper=document.getElementById('letter-paper'),sheet=document.getElementById('turning-sheet');
 function splitLetterCopy(copy){
- const paras=copy.trim().split(/\n\s*\n/).filter(Boolean);
+ const raw=copy.trim().split(/\n\s*\n/).filter(Boolean),paras=[];
+ raw.forEach(p=>{
+   if(p.length>430){
+     const sentences=p.match(/[^.!?]+[.!?]+(?:[”»])?|[^.!?]+$/g)||[p];
+     let chunk='';
+     sentences.forEach(sentence=>{
+       if(chunk&&chunk.length+sentence.length>430){paras.push(chunk.trim());chunk=''}
+       chunk+=(chunk?' ':'')+sentence.trim();
+     });
+     if(chunk)paras.push(chunk.trim());
+   }else paras.push(p);
+ });
  const total=paras.reduce((n,p)=>n+p.length,0);
  let left=[],right=[],sum=0;
- for(let i=0;i<paras.length;i++){
-   const p=paras[i];
-   if(sum<total/2 || left.length===0){left.push(p);sum+=p.length}
-   else right.push(p);
- }
+ paras.forEach(p=>{if(sum<total/2||left.length===0){left.push(p);sum+=p.length}else right.push(p)});
  if(!right.length&&left.length>1)right.push(left.pop());
  return [left.join('\n\n'),right.join('\n\n')];
 }

@@ -132,6 +132,33 @@
 .open-book.broken-spread .book-page{border-color:#9b7550}
 .open-book.broken-spread .right-leaf{box-shadow:inset 0 0 24px #67452d55,4px 7px 13px #21160f44}
 
+
+/* Corrección: las hojas crecen con el contenido y nunca recortan el final de una carta */
+.book-page{
+ height:auto;
+ min-height:clamp(430px,62vw,540px);
+ overflow:visible;
+}
+.page-inner{
+ height:auto;
+ min-height:100%;
+ overflow:visible;
+ padding-bottom:30px;
+}
+.open-book{align-items:stretch}
+.sheet-face{overflow:visible}
+.sheet-page{
+ height:auto;
+ min-height:100%;
+ overflow:visible;
+ padding-bottom:30px;
+}
+.sheet-face .page-inner{height:auto;overflow:visible}
+@media(max-width:560px){
+ .book-page{height:auto;min-height:clamp(410px,116vw,500px)}
+ .sheet-page{height:auto;min-height:100%}
+}
+
 </style><body><div class="butterflies" aria-hidden="true"><span class="butterfly">🦋</span><span class="butterfly">🦋</span><span class="butterfly">🦋</span></div><div class="snow"></div><main><section class="panel"><div id="gate"><h1>Una sorpresa para ti ♡</h1><p class="sub">Hay palabras que he guardado con cariño.<br>Introduce el código secreto para descubrirlas.</p><form id="unlock"><input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="Código secreto" aria-label="Código secreto" autocomplete="off"><button type="submit">Abrir mi carta</button></form><p id="error" role="status"></p></div><article id="letter" class="album" aria-label="Álbum de cartas">
   <section id="album-cover" class="cover-scene">
     <div class="cover-book">

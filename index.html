@@ -285,36 +285,45 @@ Me fui callando. Me fui adaptando. Fui dejando pequeñas partes de mí en cada d
 Y quizás lo más triste no sea todo lo que dejé de hacer, sino todas las veces que dejé de ser yo para que nosotros pudiéramos estar bien.`}
 
 ];
-let activeLetter=0,flipping=false;
+let activeLetter=0,activeSpread=0,flipping=false;
 const paper=document.getElementById('letter-paper'),sheet=document.getElementById('turning-sheet');
 function splitLetterCopy(copy){
- const raw=copy.trim().split(/\n\s*\n/).filter(Boolean),paras=[];
+ const raw=copy.trim().split(/\n\s*\n/).filter(Boolean),units=[],limit=680;
  raw.forEach(p=>{
-   if(p.length>430){
-     const sentences=p.match(/[^.!?]+[.!?]+(?:[”»])?|[^.!?]+$/g)||[p];
-     let chunk='';
-     sentences.forEach(sentence=>{
-       if(chunk&&chunk.length+sentence.length>430){paras.push(chunk.trim());chunk=''}
-       chunk+=(chunk?' ':'')+sentence.trim();
-     });
-     if(chunk)paras.push(chunk.trim());
-   }else paras.push(p);
+   if(p.length<=limit){units.push(p);return}
+   const sentences=p.match(/[^.!?]+[.!?]+(?:[”»])?|[^.!?]+$/g)||[p];
+   let chunk='';
+   sentences.forEach(sentence=>{
+     sentence=sentence.trim();
+     if(sentence.length>limit){
+       if(chunk){units.push(chunk);chunk=''}
+       const words=sentence.split(/\s+/);let part='';
+       words.forEach(word=>{if(part&&part.length+word.length+1>limit){units.push(part);part=''}part+=(part?' ':'')+word});
+       if(part)units.push(part);
+     }else if(chunk&&chunk.length+sentence.length+1>limit){units.push(chunk);chunk=sentence}
+     else chunk+=(chunk?' ':'')+sentence;
+   });
+   if(chunk)units.push(chunk);
  });
- const total=paras.reduce((n,p)=>n+p.length,0);
- let left=[],right=[],sum=0;
- paras.forEach(p=>{if(sum<total/2||left.length===0){left.push(p);sum+=p.length}else right.push(p)});
- if(!right.length&&left.length>1)right.push(left.pop());
- return [left.join('\n\n'),right.join('\n\n')];
+ const pages=[];let page='';
+ units.forEach(p=>{
+   if(page&&page.length+p.length+2>limit){pages.push(page);page=p}
+   else page+=(page?'\n\n':'')+p;
+ });
+ if(page)pages.push(page);
+ if(!pages.length)pages.push('');
+ if(pages.length%2)pages.push('');
+ return pages;
 }
-function fillPage(el,letter,index,side,copy){
+function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
  el.innerHTML='';el.classList.toggle('burnt-page',letter.design==='broken');
- if(side==='left'){
+ if(side==='left'&&isFirstPage){
    const title=document.createElement('h2');title.className='spread-title';title.textContent=letter.title;el.append(title);
  }else{
-   const continuation=document.createElement('div');continuation.className='page-continuation';continuation.textContent='UNA HISTORIA QUE SIGUE';el.append(continuation);
+   const continuation=document.createElement('div');continuation.className='page-continuation';continuation.textContent=side==='left'?'CONTINUACIÓN':'UNA HISTORIA QUE SIGUE';el.append(continuation);
  }
  const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';el.append(body);
- if(side==='right'){
+ if(side==='right'&&isLastPage){
    if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
    const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign);
    const meta=document.createElement('div');meta.className='letter-meta';
@@ -323,31 +332,40 @@ function fillPage(el,letter,index,side,copy){
    if(dateParts[1]){const time=document.createElement('span');time.textContent=dateParts[1];meta.append(time)}
    el.append(meta);
  }
- const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*2+(side==='left'?1:2)).padStart(2,'0');el.append(num);
+ const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*20+pageNumber+1).padStart(2,'0');el.append(num);
 }
-function renderLetter(i){
- const l=letters[i],parts=splitLetterCopy(l.copy);document.querySelector('.open-book').classList.toggle('broken-spread',l.design==='broken');document.getElementById('left-page').classList.toggle('burnt-page',l.design==='broken');document.getElementById('right-page').classList.toggle('burnt-page',l.design==='broken');
- fillPage(document.getElementById('left-page-inner'),l,i,'left',parts[0]);
- fillPage(document.getElementById('right-page-inner'),l,i,'right',parts[1]);
- document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length;
+function getSpreadCount(index){return Math.ceil(splitLetterCopy(letters[index].copy).length/2)}
+function renderLetter(i,spread=0){
+ activeLetter=i;activeSpread=spread;
+ const l=letters[i],pages=splitLetterCopy(l.copy),spreadCount=Math.ceil(pages.length/2),leftCopy=pages[spread*2]||'',rightCopy=pages[spread*2+1]||'';
+ document.querySelector('.open-book').classList.toggle('broken-spread',l.design==='broken');document.getElementById('left-page').classList.toggle('burnt-page',l.design==='broken');document.getElementById('right-page').classList.toggle('burnt-page',l.design==='broken');
+ fillPage(document.getElementById('left-page-inner'),l,i,'left',leftCopy,spread*2,spread===0,false);
+ fillPage(document.getElementById('right-page-inner'),l,i,'right',rightCopy,spread*2+1,false,spread===spreadCount-1);
+ document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length+' · DOBLE PÁGINA '+(spread+1)+' DE '+spreadCount;
  document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(letters.length).padStart(2,'0');
  document.getElementById('progress-fill').style.width=((i+1)/letters.length*100)+'%';
- document.getElementById('prev-page').disabled=i===0;document.getElementById('next-page').disabled=i===letters.length-1;
+ document.getElementById('prev-page').disabled=i===0&&spread===0;document.getElementById('next-page').disabled=i===letters.length-1&&spread===spreadCount-1;
 }
-function makeSheetFace(index,faceClass){
- const l=letters[index],parts=splitLetterCopy(l.copy),face=document.createElement('div');face.className='sheet-face '+faceClass;
+function makeSheetFace(index,faceClass,spread){
+ const l=letters[index],pages=splitLetterCopy(l.copy),count=Math.ceil(pages.length/2),face=document.createElement('div');face.className='sheet-face '+faceClass;
  const left=document.createElement('div');left.className='sheet-page';const right=document.createElement('div');right.className='sheet-page';
- fillPage(left,l,index,'left',parts[0]);fillPage(right,l,index,'right',parts[1]);face.append(left,right);return face;
+ fillPage(left,l,index,'left',pages[spread*2]||'',spread*2,spread===0,false);
+ fillPage(right,l,index,'right',pages[spread*2+1]||'',spread*2+1,false,spread===count-1);
+ face.append(left,right);return face;
 }
 function turn(direction){
- if(flipping)return;const next=activeLetter+direction;if(next<0||next>=letters.length)return;
+ if(flipping)return;
+ let nextLetter=activeLetter,nextSpread=activeSpread;
+ if(direction>0){if(activeSpread+1<getSpreadCount(activeLetter))nextSpread++;else{nextLetter++;nextSpread=0}}
+ else{if(activeSpread>0)nextSpread--;else{nextLetter--;nextSpread=getSpreadCount(nextLetter)-1}}
+ if(nextLetter<0||nextLetter>=letters.length)return;
  flipping=true;sheet.className='turning-sheet';sheet.innerHTML='';
- sheet.append(makeSheetFace(activeLetter,'sheet-front'),makeSheetFace(next,'sheet-back'));
- renderLetter(next);sheet.classList.add(direction>0?'flip-next':'flip-prev');
- setTimeout(()=>{activeLetter=next;sheet.className='turning-sheet';sheet.innerHTML='';flipping=false},860);
+ sheet.append(makeSheetFace(activeLetter,'sheet-front',activeSpread),makeSheetFace(nextLetter,'sheet-back',nextSpread));
+ renderLetter(nextLetter,nextSpread);sheet.classList.add(direction>0?'flip-next':'flip-prev');
+ setTimeout(()=>{sheet.className='turning-sheet';sheet.innerHTML='';flipping=false},860);
 }
 document.getElementById('unlock').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('code').value.trim()==='2020'){document.getElementById('gate').style.display='none';document.getElementById('letter').style.display='block';document.getElementById('album-cover').hidden=false;document.getElementById('album-inside').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}else{document.getElementById('error').textContent='Ese no es el código. Inténtalo otra vez ♡';document.getElementById('code').value='';document.getElementById('code').focus()}});
-document.getElementById('open-album').addEventListener('click',()=>{document.getElementById('album-cover').hidden=true;document.getElementById('album-inside').hidden=false;activeLetter=0;renderLetter(0)});
+document.getElementById('open-album').addEventListener('click',()=>{document.getElementById('album-cover').hidden=true;document.getElementById('album-inside').hidden=false;activeLetter=0;activeSpread=0;renderLetter(0,0)});
 document.getElementById('prev-page').addEventListener('click',()=>turn(-1));document.getElementById('next-page').addEventListener('click',()=>turn(1));const book=document.querySelector('.open-book');let swipeStart=null;book.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId};book.classList.add('is-swiping')});book.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;book.classList.remove('is-swiping');if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){turn(dx<0?1:-1)}});book.addEventListener('pointercancel',()=>{swipeStart=null;book.classList.remove('is-swiping')});
 document.getElementById('close-album').addEventListener('click',()=>{document.getElementById('album-inside').hidden=true;document.getElementById('album-cover').hidden=false});
 renderLetter(0);

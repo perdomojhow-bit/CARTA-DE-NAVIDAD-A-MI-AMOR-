@@ -104,6 +104,34 @@
 }
 @media(max-width:390px){.book-page{height:430px}.left-leaf,.right-leaf{padding-left:9px;padding-right:9px}.page-copy{font-size:.63rem;line-height:1.38}.sheet-page{padding-left:9px;padding-right:9px}}
 .letter-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-top:8px;color:#a18a80;font: .52rem/1.35 Arial,sans-serif;letter-spacing:.09em;text-align:right}.letter-meta span+span{font-size:.5rem;letter-spacing:.12em}
+
+/* Carta especial: pergamino quemado y fractura tridimensional */
+.book-page.burnt-page,.sheet-page.burnt-page{
+ background:
+  radial-gradient(ellipse at 2% 4%,#38231b 0,transparent 13%),
+  radial-gradient(ellipse at 98% 8%,#4a2b1d 0,transparent 12%),
+  radial-gradient(ellipse at 3% 96%,#3b241b 0,transparent 14%),
+  radial-gradient(ellipse at 97% 95%,#42271b 0,transparent 13%),
+  linear-gradient(105deg,#b99a70 0%,#e0c69a 9%,#f0dfbd 24%,#f7e9ca 70%,#d7b98b 100%);
+ box-shadow:inset 0 0 22px #56331f66,inset 0 0 5px #3d251b,0 3px 8px #21160f44;
+}
+.book-page.burnt-page .page-inner,.sheet-page.burnt-page{ text-shadow:0 0 .2px #5c4535 }
+.book-page.burnt-page .page-copy,.sheet-page.burnt-page .page-copy{color:#382c26}
+.book-page.burnt-page .spread-title,.sheet-page.burnt-page .spread-title{color:#70483d}
+.book-page.burnt-page .page-date,.sheet-page.burnt-page .page-date{color:#795c48}
+.open-book.broken-spread:after{
+ content:"";position:absolute;z-index:7;pointer-events:none;inset:0;
+ background:
+  linear-gradient(108deg,transparent 48.5%,#3c241b 48.75%,#fff0d0 49.05%,#65402b 49.28%,transparent 49.65%),
+  linear-gradient(72deg,transparent 49.15%,#4b3023 49.35%,#fff3d6 49.6%,transparent 49.9%),
+  linear-gradient(118deg,transparent 49.65%,#513323 49.85%,#fff0d0 50.08%,transparent 50.35%);
+ filter:drop-shadow(2px 3px 2px #21140f99);
+ opacity:.78;
+ clip-path:polygon(49.5% 0,50.7% 0,49.8% 12%,51% 20%,49.6% 31%,50.7% 42%,49.3% 54%,51% 64%,49.4% 76%,50.5% 87%,49.3% 100%,48.7% 100%,49.8% 88%,48.6% 77%,50% 64%,48.5% 54%,49.9% 42%,48.8% 31%,50.1% 20%,48.9% 12%);
+}
+.open-book.broken-spread .book-page{border-color:#9b7550}
+.open-book.broken-spread .right-leaf{box-shadow:inset 0 0 24px #67452d55,4px 7px 13px #21160f44}
+
 </style><body><div class="butterflies" aria-hidden="true"><span class="butterfly">🦋</span><span class="butterfly">🦋</span><span class="butterfly">🦋</span></div><div class="snow"></div><main><section class="panel"><div id="gate"><h1>Una sorpresa para ti ♡</h1><p class="sub">Hay palabras que he guardado con cariño.<br>Introduce el código secreto para descubrirlas.</p><form id="unlock"><input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="Código secreto" aria-label="Código secreto" autocomplete="off"><button type="submit">Abrir mi carta</button></form><p id="error" role="status"></p></div><article id="letter" class="album" aria-label="Álbum de cartas">
   <section id="album-cover" class="cover-scene">
     <div class="cover-book">
@@ -179,6 +207,55 @@ Me sé tus gestos, tus manías, tus silencios y esa forma tan tuya de hacerme pe
 Y lo peor es que no quiero curarme. Quiero seguir enloqueciéndome y sonreír de lado cuando te vea, reconocer tu perfume antes que tu voz y tener una debilidad absolutamente enfermiza por ti.
 
 No pelees contigo misma. Yo soy completamente tuya, de pies a cabeza, de alma a corazón. No hay espacio en mi alma en donde no habites. Tú eres ese abono que le hace bien al jardín que habita ahí, y habitas en mi corazón como la sangre que bombea. ¡Tan perfecta combinación como el azul con el rosa en un atardecer!`,photo:"assets/carta-28-dic.webp"}
+,{date:"29 DE DICIEMBRE DE 2026",title:"Después de esa llamada",design:"broken",copy:`Esta vez no sé ni por dónde empezar esta carta. Quizás debería comenzar por donde más me duele, pero ¿cómo empezar por ahí si nunca quisiste mirar mis heridas, si nunca te detuviste a conocer mis miedos, si tantas veces tuve que aprender a convivir con cosas que ni siquiera sabía cómo explicarte?
+
+Hoy, después de casi siete años, siento que estoy moralmente desgastada. He escrito tanto… Unas veces más que otras, y otras simplemente he escrito desde el momento, desde el dolor, desde ese impulso de querer sacar todo lo que llevo dentro. Después he terminado eliminando aquellas palabras o quemando las hojas en las que las había escrito, como si al deshacerme de ellas también pudiera deshacerme de lo que estaba sintiendo.
+
+Tengo tantas preguntas que, al final, termino quedándome en nada. Es complicado esto de amar. Últimamente estoy tan desgastada que he comenzado a reprimir mis propias emociones hasta el punto de terminar explotando, reaccionando de maneras que después ni yo misma reconozco. Cada día me decepciono un poquito más de mí, porque esta no era yo. Sé que no soy perfecta, sé que me equivoco, como cualquier ser humano, pero también sé que hay una diferencia entre equivocarse y terminar perdiéndose a una misma intentando sostener algo.
+
+Hay una palabra que se me quedó marcada después de aquella llamada. Dijiste que yo solamente te necesito para sentir que alguien me quiere.
+
+Y quizás, si lo miro desde tu perspectiva, hasta tenga sentido. Pero después me puse a pensar: ¿acaso no merezco que me quieras?
+
+No quiero que confundas estas palabras con arrogancia, porque no se trata de sentirme más que nadie. Se trata de preguntarme qué sentido tiene querer a alguien y que ese alguien no quiera corresponderte de la misma manera. Porque, si al final el amor se convierte en algo que tengo que mendigar, ¿para qué seguir intentando?
+
+Voy a responderte a eso, aunque no haya sido una pregunta.
+
+Yo no necesito quererte para que me quieras. NO NECESITO QUE ME QUIERAS SOLAMENTE PORQUE SÍ. Y si puedo estar necesitada de amor, lo que no necesito es que me reproches el amor que puedes darme.
+
+Porque yo tuve cero motivos para enamorarme de ti y, sin embargo, de mi parte salieron un sinfín de motivos para hacerlo. Me enamoré con un mar de miedos, mientras que de tu parte muchas veces encontré cero interés y miles de pretextos: que por la edad, que por el qué dirán, que por la gente, que por mis papás, que por tus papás, que por tus amigos…
+
+Y aun así, yo dejé todo aquello a un lado.
+
+Porque, si no lo recuerdas, yo tampoco había salido del clóset con mis papás cuando te conocí. La persona cuyo ADN, desgraciadamente, también llevo no sabía de mi boca lo que yo estaba viviendo. En aquel entonces me sentía oculta, como si una parte de mí tuviera que permanecer en silencio mientras intentaba descubrir cómo vivir aquello que estaba sintiendo.
+
+Y cuando recuerdo la primera vez que hablamos, todavía me da cierta ternura. Me sentía tan importante. No porque me escucharas, ni siquiera porque yo tuviera que decir demasiadas palabras, sino porque podía escucharte y aquello se sentía tan bonito que, si hubiese dependido de mí, me habría quedado escuchándote toda la noche.
+
+También recuerdo cómo saliste corriendo cuando escuchaste que había llegado la mujer de, vamos a llamarlo P, en este álbum. No creo que tenga que mencionarlo demasiado, pero hay recuerdos que, por alguna razón, se quedan guardados con una claridad impresionante.
+
+Y no, tampoco quiero que me aceptes con mis defectos como si el amor consistiera simplemente en soportarnos. Siempre he pensado que todo lo que se viva y se desee dentro de una relación tiene que estar de acuerdo con ambas personas, no solamente con una. Quizás uno de mis primeros errores fue no hablar, no explicarme, no encontrar la manera de decirte lo que me pasaba. Pero eso no significa que mis sentimientos no existieran.
+
+Quizás esta termine siendo la carta más grande de todo nuestro álbum. Y pensar que alguna vez dije que este álbum tendría un final de quinientas hojas, ni más ni menos. Quinientas… ¡Puff! Hay momentos en los que se me viene un sinfín de cosas a la cabeza y, de repente, pum… me quedo en blanco.
+
+¿Sabes qué quisiera, muy en el fondo? Que por primera vez te detuvieras a pensar en cómo me han hecho sentir tus insultos, tus palabras y tus maneras de reaccionar. En cómo has conseguido desordenarme por dentro de una forma que ni yo misma consigo explicar. Porque todavía me cuesta entender cómo puedo amarte de la manera en que lo hago y, al mismo tiempo, sentir que algunas de las heridas que más me duelen llevan tu nombre.
+
+A veces mi cabeza comienza a recordarte de aquella primera noche en la que te quedaste dormida conmigo, nuestro primer beso, la primera vez que te abracé, aquella primera mudada que te pusiste para dormir conmigo y que no quise ni lavar porque conservaba tu aroma.
+
+Qué curioso es el corazón. Todavía puede recordar con tanta ternura aquello que un día le hizo sentirse tan feliz.
+
+Aquella noche no sabía que, con el tiempo, terminarías convirtiéndote en uno de los choques emocionales más difíciles de superar en mi vida. No sé en qué momento comenzaste a ser mi debilidad, ni mucho menos en qué momento empezaste a formar parte de mis heridas.
+
+Porque, con cada uno de tus enojos, parecía que no desaprovechabas una oportunidad para hacerme sentir hecha pedazos. Y está bien… quizás algunas veces me lo merecía y otras quizás no. Pero ¿desde cuándo amar a alguien significa tener que aceptar que sus enfados terminen destruyendo una parte de ti?
+
+Me reprimí tantas cosas que me gustaban para evitar discusiones y conflictos dentro de nuestra relación. Dejé de ser yo muchas veces por miedo a tus enojos, por miedo a otra discusión, por miedo a que cualquier cosa que dijera terminara convirtiéndose en un problema.
+
+Sin embargo, cuando algo me molestaba a mí, muchas veces tenía que guardar silencio. Porque parecía que no tenía derecho a expresar lo que sentía, porque tú no querías estar en una relación controlada, porque no querías volver a vivir otra relación así.
+
+Y mientras intentaba respetar aquello que tú no querías volver a experimentar, terminé encerrándome en una relación donde muchas veces solamente había espacio para lo que tú considerabas correcto.
+
+Me fui callando. Me fui adaptando. Fui dejando pequeñas partes de mí en cada discusión que preferí evitar.
+
+Y quizás lo más triste no sea todo lo que dejé de hacer, sino todas las veces que dejé de ser yo para que nosotros pudiéramos estar bien.`}
 
 ];
 let activeLetter=0,flipping=false;
@@ -203,7 +280,7 @@ function splitLetterCopy(copy){
  return [left.join('\n\n'),right.join('\n\n')];
 }
 function fillPage(el,letter,index,side,copy){
- el.innerHTML='';
+ el.innerHTML='';el.classList.toggle('burnt-page',letter.design==='broken');
  if(side==='left'){
    const title=document.createElement('h2');title.className='spread-title';title.textContent=letter.title;el.append(title);
  }else{
@@ -222,7 +299,7 @@ function fillPage(el,letter,index,side,copy){
  const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*2+(side==='left'?1:2)).padStart(2,'0');el.append(num);
 }
 function renderLetter(i){
- const l=letters[i],parts=splitLetterCopy(l.copy);
+ const l=letters[i],parts=splitLetterCopy(l.copy);document.querySelector('.open-book').classList.toggle('broken-spread',l.design==='broken');document.getElementById('left-page').classList.toggle('burnt-page',l.design==='broken');document.getElementById('right-page').classList.toggle('burnt-page',l.design==='broken');
  fillPage(document.getElementById('left-page-inner'),l,i,'left',parts[0]);
  fillPage(document.getElementById('right-page-inner'),l,i,'right',parts[1]);
  document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length;

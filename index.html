@@ -234,7 +234,7 @@ Me sé tus gestos, tus manías, tus silencios y esa forma tan tuya de hacerme pe
 Y lo peor es que no quiero curarme. Quiero seguir enloqueciéndome y sonreír de lado cuando te vea, reconocer tu perfume antes que tu voz y tener una debilidad absolutamente enfermiza por ti.
 
 No pelees contigo misma. Yo soy completamente tuya, de pies a cabeza, de alma a corazón. No hay espacio en mi alma en donde no habites. Tú eres ese abono que le hace bien al jardín que habita ahí, y habitas en mi corazón como la sangre que bombea. ¡Tan perfecta combinación como el azul con el rosa en un atardecer!`,photo:"assets/carta-28-dic.webp"}
-,{date:"29 DE DICIEMBRE DE 2026",title:"Después de esa llamada",design:"broken",copy:`Esta vez no sé ni por dónde empezar esta carta. Quizás debería comenzar por donde más me duele, pero ¿cómo empezar por ahí si nunca quisiste mirar mis heridas, si nunca te detuviste a conocer mis miedos, si tantas veces tuve que aprender a convivir con cosas que ni siquiera sabía cómo explicarte?
+,{date:"29 DE DICIEMBRE DE 2026",title:"Después de esa llamada",design:"broken",hidden:true,copy:`Esta vez no sé ni por dónde empezar esta carta. Quizás debería comenzar por donde más me duele, pero ¿cómo empezar por ahí si nunca quisiste mirar mis heridas, si nunca te detuviste a conocer mis miedos, si tantas veces tuve que aprender a convivir con cosas que ni siquiera sabía cómo explicarte?
 
 Hoy, después de casi siete años, siento que estoy moralmente desgastada. He escrito tanto… Unas veces más que otras, y otras simplemente he escrito desde el momento, desde el dolor, desde ese impulso de querer sacar todo lo que llevo dentro. Después he terminado eliminando aquellas palabras o quemando las hojas en las que las había escrito, como si al deshacerme de ellas también pudiera deshacerme de lo que estaba sintiendo.
 
@@ -285,6 +285,7 @@ Me fui callando. Me fui adaptando. Fui dejando pequeñas partes de mí en cada d
 Y quizás lo más triste no sea todo lo que dejé de hacer, sino todas las veces que dejé de ser yo para que nosotros pudiéramos estar bien.`}
 
 ];
+const visibleLetters=letters.filter(letter=>!letter.hidden);
 let activeLetter=0,activeSpread=0,flipping=false;
 const paper=document.getElementById('letter-paper'),sheet=document.getElementById('turning-sheet');
 function splitLetterCopy(copy){
@@ -334,20 +335,20 @@ function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
  }
  const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*20+pageNumber+1).padStart(2,'0');el.append(num);
 }
-function getSpreadCount(index){return Math.ceil(splitLetterCopy(letters[index].copy).length/2)}
+function getSpreadCount(index){return Math.ceil(splitLetterCopy(visibleLetters[index].copy).length/2)}
 function renderLetter(i,spread=0){
  activeLetter=i;activeSpread=spread;
- const l=letters[i],pages=splitLetterCopy(l.copy),spreadCount=Math.ceil(pages.length/2),leftCopy=pages[spread*2]||'',rightCopy=pages[spread*2+1]||'';
+ const l=visibleLetters[i],pages=splitLetterCopy(l.copy),spreadCount=Math.ceil(pages.length/2),leftCopy=pages[spread*2]||'',rightCopy=pages[spread*2+1]||'';
  document.querySelector('.open-book').classList.toggle('broken-spread',l.design==='broken');document.getElementById('left-page').classList.toggle('burnt-page',l.design==='broken');document.getElementById('right-page').classList.toggle('burnt-page',l.design==='broken');
  fillPage(document.getElementById('left-page-inner'),l,i,'left',leftCopy,spread*2,spread===0,false);
  fillPage(document.getElementById('right-page-inner'),l,i,'right',rightCopy,spread*2+1,false,spread===spreadCount-1);
- document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+letters.length+' · DOBLE PÁGINA '+(spread+1)+' DE '+spreadCount;
- document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(letters.length).padStart(2,'0');
- document.getElementById('progress-fill').style.width=((i+1)/letters.length*100)+'%';
- document.getElementById('prev-page').disabled=i===0&&spread===0;document.getElementById('next-page').disabled=i===letters.length-1&&spread===spreadCount-1;
+ document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+visibleLetters.length+' · DOBLE PÁGINA '+(spread+1)+' DE '+spreadCount;
+ document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(visibleLetters.length).padStart(2,'0');
+ document.getElementById('progress-fill').style.width=((i+1)/visibleLetters.length*100)+'%';
+ document.getElementById('prev-page').disabled=i===0&&spread===0;document.getElementById('next-page').disabled=i===visibleLetters.length-1&&spread===spreadCount-1;
 }
 function makeSheetFace(index,faceClass,spread){
- const l=letters[index],pages=splitLetterCopy(l.copy),count=Math.ceil(pages.length/2),face=document.createElement('div');face.className='sheet-face '+faceClass;
+ const l=visibleLetters[index],pages=splitLetterCopy(l.copy),count=Math.ceil(pages.length/2),face=document.createElement('div');face.className='sheet-face '+faceClass;
  const left=document.createElement('div');left.className='sheet-page';const right=document.createElement('div');right.className='sheet-page';
  fillPage(left,l,index,'left',pages[spread*2]||'',spread*2,spread===0,false);
  fillPage(right,l,index,'right',pages[spread*2+1]||'',spread*2+1,false,spread===count-1);
@@ -358,7 +359,7 @@ function turn(direction){
  let nextLetter=activeLetter,nextSpread=activeSpread;
  if(direction>0){if(activeSpread+1<getSpreadCount(activeLetter))nextSpread++;else{nextLetter++;nextSpread=0}}
  else{if(activeSpread>0)nextSpread--;else{nextLetter--;nextSpread=getSpreadCount(nextLetter)-1}}
- if(nextLetter<0||nextLetter>=letters.length)return;
+ if(nextLetter<0||nextLetter>=visibleLetters.length)return;
  flipping=true;sheet.className='turning-sheet';sheet.innerHTML='';
  sheet.append(makeSheetFace(activeLetter,'sheet-front',activeSpread),makeSheetFace(nextLetter,'sheet-back',nextSpread));
  renderLetter(nextLetter,nextSpread);sheet.classList.add(direction>0?'flip-next':'flip-prev');

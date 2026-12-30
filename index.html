@@ -331,20 +331,17 @@ function splitLetterCopy(copy){
 }
 function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
  el.innerHTML='';el.classList.toggle('burnt-page',letter.design==='broken');
- if(side==='left'&&isFirstPage){
-   const title=document.createElement('h2');title.className='spread-title';title.textContent=letter.title;el.append(title);
- }else{
-   const continuation=document.createElement('div');continuation.className='page-continuation';continuation.textContent=side==='left'?'CONTINUACIÓN':'UNA HISTORIA QUE SIGUE';el.append(continuation);
- }
+ // Las cartas se presentan sin título ni rótulos de continuación.
+
  const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';el.append(body);
  if(side==='right'&&isLastPage){
    if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
    const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign);
    const meta=document.createElement('div');meta.className='letter-meta';
-   const dateParts=letter.date.split(' · ');
-   const date=document.createElement('span');date.textContent=dateParts[0];meta.append(date);
-   if(dateParts[1]){const time=document.createElement('span');time.textContent=dateParts[1];meta.append(time)}
-   el.append(meta);
+   const dateParts=(letter.date||'').split(' · ');
+   const timeText=dateParts.length>1?dateParts[dateParts.length-1]:dateParts[0];
+   if(timeText){const time=document.createElement('span');time.textContent=timeText;meta.append(time)}
+   if(timeText)el.append(meta);
  }
  const num=document.createElement('div');num.className='paper-number';num.textContent=String(index*20+pageNumber+1).padStart(2,'0');el.append(num);
 }

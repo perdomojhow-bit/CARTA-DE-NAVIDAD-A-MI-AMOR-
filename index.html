@@ -374,6 +374,17 @@ que se convierta en algo eterno.
 Pero si de mí dependiera,
 cuando se trata de ti,
 me gustaría que nunca tuviera que terminar.`}
+,{number:9,copy:`Tengo un cementerio en el ropero porque maté más cosas de las que quise salvar.
+Soy un asesino, más bien pragmático. Mi cabeza no mata por placer o necesidad, sino por espacio, para mantener el equilibrio.
+No sea cosa de que los vivos, al ver el cementerio vacío, se crean inmortales.
+Pensé en ponerle flores, pero se caen de las perchas.
+Aquello que no lleva peso, calculo que no necesita hombros.
+No tiene más carga que ser un recordatorio.
+Un olvido con olor a recuerdo.
+Los muertos no tienen nariz, pero tienen espalda.
+En mi hoja de ruta, el destino ya me asignó una parcela entre las camperas y una camisa que no me entra más.
+Estoy amigado con la idea de enterrarme a mí mismo, pero paso noches pensando:
+¿Quién le pagará a las polillas?`,showSignature:false}
 ];
 const visibleLetters=letters.filter(letter=>!letter.hidden);
 let activeLetter=0,activeSpread=0,flipping=false;
@@ -425,7 +436,7 @@ function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
  const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';el.append(body);
  if(side==='right'&&isLastPage){
    if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
-   const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign);
+   if(letter.showSignature!==false){const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign)}
    const meta=document.createElement('div');meta.className='letter-meta';
    const dateParts=(letter.date||'').split(' · ');
    const timeText=dateParts.length>1?dateParts[dateParts.length-1]:dateParts[0];

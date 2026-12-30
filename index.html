@@ -133,6 +133,9 @@
 .open-book.broken-spread .right-leaf{box-shadow:inset 0 0 24px #67452d55,4px 7px 13px #21160f44}
 
 
+/* Cartas breves: centrar el bloque de texto y firma en el espacio disponible */
+.page-inner,.sheet-page{display:flex;flex-direction:column}
+.page-content-group{display:flex;flex-direction:column;width:100%;margin-block:auto}
 /* Corrección: las hojas crecen con el contenido y nunca recortan el final de una carta */
 .book-page{
  height:auto;
@@ -420,18 +423,19 @@ function splitLetterCopy(copy){
 }
 function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
  el.innerHTML='';el.classList.toggle('burnt-page',letter.design==='broken');
- // Las cartas se presentan sin título ni rótulos de continuación.
-
- const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';el.append(body);
+ // El contenido se agrupa para centrar verticalmente las cartas breves.
+ const group=document.createElement('div');group.className='page-content-group';
+ const body=document.createElement('div');body.className='letter-text page-copy';body.textContent=copy||' ';group.append(body);
  if(side==='right'&&isLastPage){
-   if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';el.append(img)}
-   if(letter.showSignature!==false){const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';el.append(sign)}
+   if(letter.photo){const img=document.createElement('img');img.alt='Un recuerdo especial';img.src=letter.photo;img.className='spread-photo';group.append(img)}
+   if(letter.showSignature!==false){const sign=document.createElement('div');sign.className='author-sign';sign.innerHTML=letter.sign||'Con cariño,<br>JHOW CRUZ';group.append(sign)}
    const meta=document.createElement('div');meta.className='letter-meta';
    const dateParts=(letter.date||'').split(' · ');
    const timeText=dateParts.length>1?dateParts[dateParts.length-1]:dateParts[0];
    if(timeText){const time=document.createElement('span');time.textContent=timeText;meta.append(time)}
-   if(timeText)el.append(meta);
+   if(timeText)group.append(meta);
  }
+ el.append(group);
  if(side==='right'&&isLastPage){const num=document.createElement('div');num.className='paper-number';num.textContent='Carta #'+(letter.number||index+1);el.append(num)}
 }
 function getSpreadCount(index){return Math.ceil(splitLetterCopy(visibleLetters[index].copy).length/2)}

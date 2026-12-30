@@ -443,7 +443,7 @@ function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
    if(timeText){const time=document.createElement('span');time.textContent=timeText;meta.append(time)}
    if(timeText)el.append(meta);
  }
- if(side==='right'&&isLastPage){const num=document.createElement('div');num.className='paper-number';num.textContent=String(letter.number||index+1).padStart(2,'0');el.append(num)}
+ if(side==='right'&&isLastPage){const num=document.createElement('div');num.className='paper-number';num.textContent='Carta #'+(letter.number||index+1);el.append(num)}
 }
 function getSpreadCount(index){return Math.ceil(splitLetterCopy(visibleLetters[index].copy).length/2)}
 function renderLetter(i,spread=0){

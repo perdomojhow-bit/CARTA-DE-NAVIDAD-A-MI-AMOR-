@@ -313,7 +313,19 @@ function splitLetterCopy(copy){
  });
  if(page)pages.push(page);
  if(!pages.length)pages.push('');
- if(pages.length%2)pages.push('');
+ // Nunca dejar una hoja vacía: si el total es impar, dividir la página más larga.
+ while(pages.length%2){
+   let longest=0;
+   for(let i=1;i<pages.length;i++)if(pages[i].length>pages[longest].length)longest=i;
+   const source=pages[longest],middle=Math.floor(source.length/2);
+   let cut=source.lastIndexOf('\n\n',middle);
+   if(cut<source.length*.2||cut>source.length*.8){
+     const before=source.lastIndexOf(' ',middle),after=source.indexOf(' ',middle);
+     cut=before>source.length*.2&&middle-before<after-middle?before:after;
+   }
+   if(cut<=0||cut>=source.length)cut=middle;
+   pages.splice(longest,1,source.slice(0,cut).trim(),source.slice(cut).trim());
+ }
  return pages;
 }
 function fillPage(el,letter,index,side,copy,pageNumber,isFirstPage,isLastPage){
@@ -342,6 +354,10 @@ function renderLetter(i,spread=0){
  document.querySelector('.open-book').classList.toggle('broken-spread',l.design==='broken');document.getElementById('left-page').classList.toggle('burnt-page',l.design==='broken');document.getElementById('right-page').classList.toggle('burnt-page',l.design==='broken');
  fillPage(document.getElementById('left-page-inner'),l,i,'left',leftCopy,spread*2,spread===0,false);
  fillPage(document.getElementById('right-page-inner'),l,i,'right',rightCopy,spread*2+1,false,spread===spreadCount-1);
+ const leftPage=document.getElementById('left-page'),rightPage=document.getElementById('right-page');
+ const leftHeight=document.getElementById('left-page-inner').scrollHeight,rightHeight=document.getElementById('right-page-inner').scrollHeight;
+ const compactHeight=Math.max(window.innerWidth<=560?310:330,Math.max(leftHeight,rightHeight)+(window.innerWidth<=560?58:70));
+ [leftPage,rightPage].forEach(el=>{el.style.height=compactHeight+'px';el.style.minHeight='0px'});
  document.getElementById('page-count').textContent='CARTA '+(i+1)+' DE '+visibleLetters.length+' · DOBLE PÁGINA '+(spread+1)+' DE '+spreadCount;
  document.getElementById('progress-label').textContent=String(i+1).padStart(2,'0')+' / '+String(visibleLetters.length).padStart(2,'0');
  document.getElementById('progress-fill').style.width=((i+1)/visibleLetters.length*100)+'%';
